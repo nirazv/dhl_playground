@@ -1,0 +1,42 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: DHL_Playground
+
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # Run schema.sql + data.sql on startup
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+      encoding: UTF-8
+
+  # IMPORTANT for Spring Boot 3+: run JPA after schema/data initialization
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: none   # because we are using schema.sql
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.springframework.jdbc.datasource.init.ScriptUtils: DEBUG  # shows schema/data execution
+    org.hibernate.SQL: DEBUG
