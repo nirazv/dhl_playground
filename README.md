@@ -40,7 +40,7 @@ Key highlights:
 ## Project Structure
 
 ```text
-com.example.demo
+com.playground.dhl
  ├─ config          # OpenAPI / Swagger configuration
  ├─ exception       # ApiException & GlobalExceptionHandler
  ├─ user
@@ -49,7 +49,7 @@ com.example.demo
  │   ├─ UserRepository.kt
  │   ├─ UserEntity.kt
  │   ├─ UserDtos.kt
- └─ DemoApplication.kt
+ └─ DhlPlaygroundApplication.kt
 ```
 
 ---
